@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The System Documentary — Visual Identity System</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Mono:wght@400;500&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --turmeric: #F2C12E;
+    --red-chair: #C0310A;
+    --blackboard: #0E1623;
+    --board-green: #2B5E3A;
+    --chalk: #F0EBE0;
+    --saffron: #FF7733;
+    --ink-navy: #1A3A6E;
+    --old-paper: #EADBB5;
+    --notebook: #E8E4DC;
+    --red-pen: #D4001A;
+    --bg: #0D0D0D;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: #2a2a2a;
+    --text: #F0EBE0;
+    --muted: #888;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 48px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--turmeric);
+    white-space: nowrap;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  .nav-logo span { color: var(--red-chair); }
+  .nav-sep { width: 1px; height: 20px; background: var(--border); margin: 0 8px; flex-shrink: 0; }
+  .nav-link {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+    flex-shrink: 0;
+  }
+  .nav-link:hover { color: var(--turmeric); background: rgba(242,193,46,0.08); }
+  .nav-link.active { color: var(--turmeric); }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--turmeric);
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(0,0,0,0.04) 18px,
+      rgba(0,0,0,0.04) 19px
+    );
+  }
+  .hero-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: rgba(14,14,14,0.6);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-family: 'Syne', sans-serif;
+  }
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(42px, 8vw, 68px);
+    font-weight: 900;
+    color: #0E0E0E;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+  }
+  .hero-title span { color: var(--red-chair); }
+  .hero-sub {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(14,14,14,0.55);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-family: 'Syne', sans-serif;
+  }
+  .hero-badge {
+    position: absolute;
+    right: 28px; top: 28px;
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--red-chair);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(192,49,10,0.4);
+    animation: spin-slow 20s linear infinite;
+  }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  .hero-badge span {
+    font-size: 8px;
+    font-weight: 800;
+    color: var(--turmeric);
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 1.4;
+    text-transform: uppercase;
+    font-family: 'Syne', sans-serif;
+    animation: spin-slow-reverse 20s linear infinite;
+  }
+  @keyframes spin-slow-reverse { to { transform: rotate(-360deg); } }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  section {
+    padding: 36px 0 32px;
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  section.visible { opacity: 1; transform: none; }
+
+  .sec-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── PALETTE ─── */
+  .color-strip {
+    display: flex;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    gap: 2px;
+  }
+  .color-strip div { flex: 1; border-radius: 2px; transition: flex 0.3s; }
+  .color-strip div:hover { flex: 3; }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 560px) { .palette-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .swatch {
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .swatch:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  }
+  .swatch-color {
+    height: 52px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 6px;
+  }
+  .copy-hint {
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 2px 5px;
+    border-radius: 3px;
+    transition: opacity 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+  .swatch:hover .copy-hint { opacity: 1; }
+  .swatch-info { padding: 6px 8px; background: var(--surface); }
+  .swatch-name { font-size: 9px; font-weight: 700; color: #ddd; margin-bottom: 1px; }
+  .swatch-hex { font-size: 8px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  .copy-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--turmeric);
+    color: #0E0E0E;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    font-family: 'Syne', sans-serif;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 999;
+    pointer-events: none;
+  }
+  .copy-toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ─── TYPOGRAPHY ─── */
+  .font-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 500px) { .font-grid { grid-template-columns: 1fr; } }
+
+  .font-card {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .font-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--turmeric);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .font-card:hover::before { transform: scaleX(1); }
+  .font-card:hover { border-color: rgba(242,193,46,0.3); }
+
+  .font-role {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    color: var(--turmeric);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+  }
+  .font-specimen {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--chalk);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .font-name { font-size: 9px; color: #777; font-style: italic; margin-bottom: 4px; }
+  .font-use { font-size: 8px; color: #555; line-height: 1.4; }
+
+  /* ─── PAIRINGS ─── */
+  .pair-list { display: flex; flex-direction: column; gap: 8px; }
+  .pair-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .pair-row:hover { border-color: rgba(255,255,255,0.12); transform: translateX(4px); }
+  .pair-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .pair-combo { font-size: 11px; color: #ccc; flex: 1; font-weight: 500; }
+  .pair-use { font-size: 9px; color: var(--muted); text-align: right; line-height: 1.4; }
+  .pair-badge {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    font-family: 'Syne', sans-serif;
+    opacity: 0.8;
+  }
+
+  /* ─── MOTION ─── */
+  .motion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 500px) { .motion-grid { grid-template-columns: 1fr; } }
+
+  .motion-card {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red-chair);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .motion-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(255,255,255,0.02));
+    pointer-events: none;
+  }
+  .motion-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .motion-title {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--turmeric);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    font-family: 'Syne', sans-serif;
+  }
+  .motion-desc { font-size: 10px; color: #999; line-height: 1.6; margin-bottom: 10px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid #333;
+    border-radius: 3px;
+    font-size: 8px;
+    color: #aaa;
+    padding: 3px 7px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-family: 'DM Mono', monospace;
+    transition: background 0.2s, color 0.2s;
+  }
+  .tag:hover { background: #2a2a2a; color: var(--turmeric); }
+
+  /* ─── TEXTURES ─── */
+  .texture-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tex-chip {
+    padding: 7px 13px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .tex-chip:hover { transform: scale(1.05); box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+  .tex-chip:active { transform: scale(0.97); }
+
+  /* ─── KEY RULES ─── */
+  .rules-list { display: flex; flex-direction: column; gap: 6px; }
+  .rule-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .rule-row:hover { border-color: rgba(255,255,255,0.1); }
+  .rule-arrow {
+    width: 22px; height: 22px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+    font-weight: 800;
+  }
+  .rule-text { font-size: 10px; color: #aaa; line-height: 1.5; padding-top: 2px; }
+  .rule-text strong { font-weight: 700; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 9px;
+    color: #444;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Syne', sans-serif;
+  }
+  footer span { color: var(--turmeric); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">THE <span>SYSTEM</span></div>
+  <div class="nav-sep"></div>
+  <a class="nav-link" href="#palette">Colours</a>
+  <a class="nav-link" href="#typography">Type</a>
+  <a class="nav-link" href="#pairings">Pairings</a>
+  <a class="nav-link" href="#motion">Motion</a>
+  <a class="nav-link" href="#textures">Textures</a>
+  <a class="nav-link" href="#rules">Rules</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-tag">Visual Identity System</div>
+    <div class="hero-title">THE <span>SYSTEM</span><br>DOCUMENTARY</div>
+    <div class="hero-sub">Indian Education · Collage Motion Style</div>
+  </div>
+  <div class="hero-badge"><span>DESIGN<br>GUIDE<br>v1.0</span></div>
+</div>
+
+<div class="container">
+
+  <!-- 01 PALETTE -->
+  <section id="palette">
+    <div class="sec-label">01 — Colour Palette</div>
+    <div class="color-strip">
+      <div style="background:#F2C12E" title="Turmeric"></div>
+      <div style="background:#C0310A" title="Red Chair"></div>
+      <div style="background:#0E1623" title="Blackboard"></div>
+      <div style="background:#2B5E3A" title="Board Green"></div>
+      <div style="background:#F0EBE0" title="Chalk"></div>
+      <div style="background:#FF7733" title="Saffron"></div>
+      <div style="background:#1A3A6E" title="Ink Navy"></div>
+      <div style="background:#EADBB5" title="Old Paper"></div>
+      <div style="background:#E8E4DC" title="Notebook"></div>
+      <div style="background:#D4001A" title="Red Pen"></div>
+    </div>
+    <div class="palette-grid">
+      <div class="swatch" onclick="copyColor('#F2C12E')">
+        <div class="swatch-color" style="background:#F2C12E"><span class="copy-hint">Copy</span></div>
+        <div class="swatch-info"><div class="swatch-name">Turmeric</div><div class="swatch-hex">#F2C12E</div></div>
+      </div>
+      <div class="swatch" onclick="copyColor('#C0310A')">
+        <div class="swatch-color" style="background:#C0310A"><span class="copy-hint">Copy</span></div>
+        <div class="swatch-info"><div class="swatch-name">Red Chair</div><div class="swatch-hex">#C0310A</div></div>
+      </div>
+      <div class="swatch" onclick="copyColor('#0E1623')">
+        <div class="swatch-color" style="background:#0E1623"><span class="copy-hint">Copy</span></div>
+        <div class="swatch-info"><div class="swatch-name">Blackboard</div><div class="swatch-hex">#0E1623</div></div>
+      </div>
+      <div class="swatch" onclick="copyColor('#2B5E3A')">
+        <div class="swatch-color" style="background:#2B5E3A"><span class="copy-hint">Copy</span></div>
+        <div class="swatch-info"><div class="swatch-name">Board Green</div><div class="swatch-hex">#2B5E3A</div></div>
+      </div>
+      <div class="swatch" onclick="copyColor('#F0EBE0')">
+        <div class="swatch-color" style="background:#F0EBE0"><span class="copy-hint">Copy</span></div>
+        <div class="swatch-info"><div class="swatch-name">Chalk</div><div class="swatch-hex">#F0EBE0</div></div>
+      </div>
+      <div class="swatch" onclick="copyColor('#FF7733')">
+        <div class="swatch-color" style="background:#FF7733"><span class="copy-hint">Copy</span></div>
+        <div class="swatch-info"><div class="swatch-name">Saffron</div><div class="swatch-hex">#FF7733</div></div>
+      </div>
+      <div class="swatch" onclick="copyColor('#1A3A6E')">
+        <div class="swatch-color" style="background:#1A3A6E"><span class="copy-hint">Copy</span></div>
+        <div class="swatch-info"><div class="swatch-name">Ink Navy</div><div class="swatch-hex">#1A3A6E</div></div>
+      </div>
+      <div class="swatch" onclick="copyColor('#EADBB5')">
+        <div class="swatch-color" style="background:#EADBB5"><span class="copy-hint">Copy</span></div>
+        <div class="swatch-info"><div class="swatch-name">Old Paper</div><div class="swatch-hex">#EADBB5</div></div>
+      </div>
+      <div class="swatch" onclick="copyColor('#E8E4DC')">
+        <div class="swatch-color" style="background:#E8E4DC"><span class="copy-hint">Copy</span></div>
+        <div class="swatch-info"><div class="swatch-name">Notebook</div><div class="swatch-hex">#E8E4DC</div></div>
+      </div>
+      <div class="swatch" onclick="copyColor('#D4001A')">
+        <div class="swatch-color" style="background:#D4001A"><span class="copy-hint">Copy</span></div>
+        <div class="swatch-info"><div class="swatch-name">Red Pen</div><div class="swatch-hex">#D4001A</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 TYPOGRAPHY -->
+  <section id="typography">
+    <div class="sec-label">02 — Typography</div>
+    <div class="font-grid">
+      <div class="font-card">
+        <div class="font-role">Title / Hero</div>
+        <div class="font-specimen" style="font-family:'Fraunces',serif;letter-spacing:-1px;">SYSTEM<br>FAILED</div>
+        <div class="font-name">Instrument Serif / Fraunces</div>
+        <div class="font-use">Chapter titles, opening cards, impact moments</div>
+      </div>
+      <div class="font-card">
+        <div class="font-role">Display / Bold</div>
+        <div class="font-specimen" style="font-family:'Fraunces',serif;font-size:30px;letter-spacing:-1px;">93%<br>FAILED</div>
+        <div class="font-name">Bebas Neue / Anton</div>
+        <div class="font-use">Stats, callouts, kinetic text overlays</div>
+      </div>
+      <div class="font-card">
+        <div class="font-role">Body / Subtitle</div>
+        <div class="font-specimen" style="font-family:'DM Mono',monospace;font-size:12px;font-weight:400;color:#bbb;line-height:1.5;">Every child is asked<br>to memorise,<br>never to question.</div>
+        <div class="font-name">DM Mono / Space Mono</div>
+        <div class="font-use">Subtitles, interview lower thirds, captions</div>
+      </div>
+      <div class="font-card">
+        <div class="font-role">Accent / Label</div>
+        <div class="font-specimen" style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#F2C12E;letter-spacing:3px;text-transform:uppercase;">CLASS XII<br>BOARD EXAM</div>
+        <div class="font-name">Neue Haas Grotesk / Syne</div>
+        <div class="font-use">Labels, chapter IDs, data tags, location text</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PAIRINGS -->
+  <section id="pairings">
+    <div class="sec-label">03 — Colour Pairings</div>
+    <div class="pair-list">
+      <div class="pair-row">
+        <div class="pair-dot" style="background:linear-gradient(135deg,#F2C12E 50%,#0E1623 50%)"></div>
+        <div class="pair-combo">Turmeric on Blackboard</div>
+        <div>
+          <div class="pair-use">Primary · Hero moments</div>
+        </div>
+      </div>
+      <div class="pair-row">
+        <div class="pair-dot" style="background:linear-gradient(135deg,#C0310A 50%,#EADBB5 50%)"></div>
+        <div class="pair-combo">Red Chair on Old Paper</div>
+        <div class="pair-use">Stats · Collage overlays</div>
+      </div>
+      <div class="pair-row">
+        <div class="pair-dot" style="background:linear-gradient(135deg,#F0EBE0 50%,#2B5E3A 50%)"></div>
+        <div class="pair-combo">Chalk on Board Green</div>
+        <div class="pair-use">Lower thirds · Classroom feel</div>
+      </div>
+      <div class="pair-row">
+        <div class="pair-dot" style="background:linear-gradient(135deg,#FF7733 50%,#1A3A6E 50%)"></div>
+        <div class="pair-combo">Saffron on Ink Navy</div>
+        <div class="pair-use">Data viz · Graph moments</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 MOTION -->
+  <section id="motion">
+    <div class="sec-label">04 — Motion & Editing Style</div>
+    <div class="motion-grid">
+      <div class="motion-card" style="border-left-color:#C0310A;">
+        <div class="motion-title" style="color:#C0310A;">Collage Cutout</div>
+        <div class="motion-desc">Torn paper edges, rough masks. Elements drop in with slight rotation (±3°). Newspaper clippings, textbook pages as overlays.</div>
+        <div class="tag-row">
+          <span class="tag">rough masks</span><span class="tag">torn edges</span><span class="tag">paper drop</span>
+        </div>
+      </div>
+      <div class="motion-card" style="border-left-color:#F2C12E;">
+        <div class="motion-title" style="color:#F2C12E;">Kinetic Type</div>
+        <div class="motion-desc">Bold stats fly in per word. Numbers count up. Words snap into place with slight overshoot (spring easing).</div>
+        <div class="tag-row">
+          <span class="tag">spring ease</span><span class="tag">word-by-word</span><span class="tag">snap in</span>
+        </div>
+      </div>
+      <div class="motion-card" style="border-left-color:#2B5E3A;">
+        <div class="motion-title" style="color:#7fc99a;">Motion Graphs</div>
+        <div class="motion-desc">Bar charts animate from 0. Use hand-drawn / rough sketch style (Rough.js / Procreate). Data appears like chalk writing.</div>
+        <div class="tag-row">
+          <span class="tag">chalk draw-on</span><span class="tag">rough sketch</span><span class="tag">0→value</span>
+        </div>
+      </div>
+      <div class="motion-card" style="border-left-color:#FF7733;">
+        <div class="motion-title" style="color:#FF7733;">Cut Rhythm</div>
+        <div class="motion-desc">Hard cuts on beat. J-cuts for interview audio. Quick 3–4 frame flash transitions. No crossfades — this is urgent.</div>
+        <div class="tag-row">
+          <span class="tag">hard cut</span><span class="tag">J-cut audio</span><span class="tag">flash frame</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 TEXTURES -->
+  <section id="textures">
+    <div class="sec-label">05 — Visual Textures & Elements</div>
+    <div class="texture-row">
+      <div class="tex-chip" style="background:#EADBB5;color:#4a3a1a;">Ruled Notebook</div>
+      <div class="tex-chip" style="background:#2B5E3A;color:#c4e8c0;">Blackboard</div>
+      <div class="tex-chip" style="background:#C0310A;color:#FFE0C0;">Red Ink Marks</div>
+      <div class="tex-chip" style="background:#1A3A6E;color:#B8D0FF;">Exam Paper</div>
+      <div class="tex-chip" style="background:#F2C12E;color:#4a2e00;">Stamp / Seal</div>
+      <div class="tex-chip" style="background:#222;color:#888;border:1px solid #333;">Film Grain</div>
+      <div class="tex-chip" style="background:#333;color:#F2C12E;">Chalk Dust</div>
+      <div class="tex-chip" style="background:#444;color:#EADBB5;">Old Hindi Text</div>
+    </div>
+  </section>
+
+  <!-- 06 RULES -->
+  <section id="rules" style="border-bottom:none;">
+    <div class="sec-label">06 — Key Rules</div>
+    <div class="rules-list">
+      <div class="rule-row">
+        <div class="rule-arrow" style="background:rgba(242,193,46,0.12);color:#F2C12E;">→</div>
+        <div class="rule-text">Yellow is the <strong style="color:#F2C12E;">hero colour</strong> — your on-screen presence anchors every scene</div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-arrow" style="background:rgba(192,49,10,0.12);color:#C0310A;">→</div>
+        <div class="rule-text">Red is for <strong style="color:#C0310A;">danger / failure stats</strong> — marks, pressure, drop-outs</div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-arrow" style="background:rgba(43,94,58,0.2);color:#7fc99a;">→</div>
+        <div class="rule-text">Green is for <strong style="color:#7fc99a;">hope / reform</strong> — solutions, alternatives, voices of change</div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-arrow" style="background:rgba(255,119,51,0.12);color:#FF7733;">→</div>
+        <div class="rule-text">Saffron + Navy for <strong style="color:#FF7733;">data sections</strong> — systemic, national, institutional</div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-arrow" style="background:rgba(136,136,136,0.1);color:#aaa;">→</div>
+        <div class="rule-text">Keep backgrounds dark — let your yellow hoodie <em>pop</em> against the cut</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>The System Documentary · <span>Design Guide v1.0</span> · Indian Education · Collage Motion Style</footer>
+
+<!-- TOAST -->
+<div class="copy-toast" id="toast">Copied!</div>
+
+<script>
+  // Copy hex
+  function copyColor(hex) {
+    navigator.clipboard.writeText(hex).then(() => {
+      const t = document.getElementById('toast');
+      t.textContent = hex + ' copied!';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    });
+  }
+
+  // Scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) cur = s.id;
+    });
+    links.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + cur);
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
